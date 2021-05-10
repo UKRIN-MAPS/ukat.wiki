@@ -1,0 +1,19 @@
+# Development
+* Make a new [milestone](https://github.com/UKRIN-MAPS/ukat/milestones) and assign issues/pull requests to this milestone
+* As issues are dealt with and pull requests merged, they should be merged into the `dev` branch rather than master
+* Once all issues/pull requests are closed/merged into `dev` for the next milestone you are ready to make a new release
+
+# GitHub Release
+* Make a new branch from `dev` called `rel\vx.y.z` e.g. `v3.1.4`. This is the branch you're going to do all the release based modifications in
+* Update [`changelog.MD`](https://github.com/UKRIN-MAPS/ukat/blob/master/CHANGELOG.md) with what features have been added, changed and fixed in this version, its helpful to refer to the milestone at this point and reference specific issues/pull requests in the changelog. Its important these notes are accurate as they will become the release notes
+* Bump the version number in [`setup.py`](https://github.com/UKRIN-MAPS/ukat/blob/master/setup.py)
+* Do a final double check if anything in [`readme.MD`](https://github.com/UKRIN-MAPS/ukat/blob/master/README.md) needs updating
+* Open a pull request from the `rel\vx.y.z` to `master` (this should be the only type of pull request merged into master i.e. there shouldn't be updates to master the don't come from a new release)
+* If all tests/reviews pass, merge `rel\vx.y.z` into `master`
+* Create a tag on this merge commit with the same version number as the release e.g. `v3.1.4` and push this tag to upstream (although ideally push this to all remotes)
+* Creating this tag will start an Action that will generate the new release on GitHub
+
+# Post Release
+* Wait a minute or so for the Action to finish
+* Check that the new version has appeared in the [releases list](https://github.com/UKRIN-MAPS/ukat/releases)
+* Check that a new DOI has been minted on [Zenodo](https://zenodo.org/account/settings/github/repository/UKRIN-MAPS/ukat)
